@@ -1,0 +1,23 @@
+{% extends 'receitas/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h2>{{ receita.titulo }}</h2>
+    {% if receita.imagem %}
+      <img src="{{ receita.imagem.url }}" class="img-fluid mb-3">
+    {% endif %}
+    <h5>Ingredientes</h5>
+    <p style="white-space:pre-wrap">{{ receita.ingredientes }}</p>
+    <h5>Modo de preparo</h5>
+    <p style="white-space:pre-wrap">{{ receita.modo_preparo }}</p>
+  </div>
+  <div class="col-md-4">
+    <p><strong>Autor:</strong> {{ receita.autor.username }}</p>
+    <p><strong>Criado em:</strong> {{ receita.criado_em }}</p>
+    {% if user == receita.autor %}
+      <a class="btn btn-primary btn-sm" href="{% url 'editar_receita' receita.id %}">Editar</a>
+      <form method="post" action="{% url 'deletar_receita' receita.id %}" style="display:inline">{% csrf_token %}<button class="btn btn-danger btn-sm">Excluir</button></form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

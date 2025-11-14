@@ -1,0 +1,8 @@
+{% extends 'receitas/base.html' %}
+{% block content %}
+<h3>Confirma exclusão de: {{ receita.titulo }}</h3>
+<form method="post">{% csrf_token %}
+  <button class="btn btn-danger">Confirmar</button>
+  <a href="{% url 'receita_detail' receita.id %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
